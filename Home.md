@@ -12,7 +12,7 @@ vi /etc/ansible/hosts
 192.168.22.11
 [local]
 127.0.0.1
-Basic: Running Commands
+**Basic: Running Commands**
 
 $ ansible all -m ping
 127.0.0.1 | success >> {
@@ -59,4 +59,4 @@ This Task does exactly the same as our ad-hoc command, however I chose to specif
 $ ansible-playbook -s nginx.yml
 Use use -s to tell Ansible to use sudo again, and then pass the Playbook file.
 
-Handlers
+**Handlers**
