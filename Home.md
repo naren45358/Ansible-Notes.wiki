@@ -145,7 +145,8 @@ nginx
  - files
  - - h5bp
 
-**Handlers**
+****Handlers****
+
 Inside of the handlers directory, we can put all of our Handlers that were once within the nginx.yml Playbook.
 Inside of handlers/main.yml:
 ---
@@ -156,10 +157,12 @@ Inside of handlers/main.yml:
   service: name=nginx state=reloaded
 Once these are in place, we can reference them from other files freely.
 
-**Meta**
+****Meta****
+
 The main.yml file within the meta directory contains Role meta data, including dependencies.
 
 If this Role depended on another Role, we could define that here. For example, I have the Nginx Role depend on the SSL Role, which installs SSL certificates.
+
 ---
 dependencies:
   - { role: ssl }
