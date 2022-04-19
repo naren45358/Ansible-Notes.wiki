@@ -121,3 +121,20 @@ Also new here are the register and when directives. These tell Ansible to run a 
 The "Add Nginx Repository" Task registers "ppastable". Then we use that to inform the Install Nginx Task to only run when the registered "ppastable" Task is successful. This allows us to conditionally stop Ansible from running a Task.
 
 We also use a variable. The docroot variable is defined in the var section. It's then used as the destination argument of the file module which creates the defined directory.
+
+**Roles**
+
+Roles are good for organizing multiple, related Tasks and encapsulating data needed to accomplish those Tasks. For example, installing Nginx may involve adding a package repository, installing the package and setting up configuration. We've seen installation in action in a Playbook, but once we start configuring our installations, the Playbooks tend to get a little more busy.
+
+The configuration portion often requires extra data such as variables, files, dynamic templates and more. These tools can be used with Playbooks, but we can do better immediately by organizing related Tasks and data into one coherent structure: a Role.
+
+Roles have a directory structure like this:
+rolename
+ - files
+ - handlers
+ - meta
+ - templates
+ - tasks
+ - vars
+Within each directory, Ansible will search for and read any Yaml file called main.yml automatically.
+We'll break apart our nginx.yml file and put each component within the corresponding directory to create a cleaner and more complete provisioning toolset.
